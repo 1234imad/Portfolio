@@ -286,6 +286,74 @@ section {
 .key-facts dt { color: var(--text-muted); }
 .key-facts dd { font-weight: 600; color: var(--text-main); }
 
+/* Tech Stack */
+.stack-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+}
+
+.stack-group {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+.stack-group h3 {
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.stack-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 10px;
+}
+
+.stack-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 6px 10px;
+  border-radius: 10px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font-size: 0.78rem;
+  font-weight: 500;
+  text-align: center;
+  line-height: 1.25;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.stack-item:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary);
+}
+
+.stack-item img,
+.stack-item .logo-mask {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+
+/* Logos sombres rendus lisibles sur fond foncé */
+.stack-item img.invert { filter: invert(1) hue-rotate(180deg); }
+
+.stack-item .logo-mask {
+  display: block;
+  background: var(--logo-color, var(--text-main));
+  -webkit-mask: var(--logo) center / contain no-repeat;
+  mask: var(--logo) center / contain no-repeat;
+}
+
 /* Compétences & Filtres */
 .skills-grid {
   display: grid;
@@ -561,6 +629,7 @@ footer {
     <a href="#" class="brand"><span>IK</span> Imad Kheiri</a>
     <nav class="nav-links">
       <a href="#profil">Profil</a>
+      <a href="#stack">Tech Stack</a>
       <a href="#competences">Compétences</a>
       <a href="#projets">Réalisations</a>
       <a href="#parcours">Parcours</a>
@@ -632,11 +701,80 @@ footer {
     </div>
   </section>
 
+  <!-- Tech Stack -->
+  <section id="stack">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">02 / Tech Stack</span>
+        <h2>Technologies & Outils</h2>
+        <p>Les langages, frameworks et outils que j'utilise au quotidien pour concevoir, développer et déployer mes projets.</p>
+      </div>
+
+      <div class="stack-grid">
+        <div class="stack-group">
+          <h3>Langages</h3>
+          <ul class="stack-list">
+            <li class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/java/java-original.svg" alt="" width="36" height="36" loading="lazy">Java</li>
+            <li class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/python/python-original.svg" alt="" width="36" height="36" loading="lazy">Python</li>
+            <li class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/typescript/typescript-original.svg" alt="" width="36" height="36" loading="lazy">TypeScript</li>
+            <li class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/javascript/javascript-original.svg" alt="" width="36" height="36" loading="lazy">JavaScript</li>
+            <li class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/csharp/csharp-original.svg" alt="" width="36" height="36" loading="lazy">C#</li>
+            <li class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/php/php-original.svg" alt="" width="36" height="36" loading="lazy">PHP</li>
+          </ul>
+        </div>
+        <div class="stack-group">
+          <h3>Back-End & Sécurité</h3>
+          <ul class="stack-list">
+            <li class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/spring/spring-original.svg" alt="" width="36" height="36" loading="lazy">Spring Boot</li>
+            <li class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/fastapi/fastapi-original.svg" alt="" width="36" height="36" loading="lazy">FastAPI</li>
+            <li class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/dotnetcore/dotnetcore-original.svg" alt="" width="36" height="36" loading="lazy">ASP.NET Core</li>
+            <li class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/jwt/jwt-plain.svg" alt="" width="36" height="36" loading="lazy">JWT</li>
+          </ul>
+        </div>
+        <div class="stack-group">
+          <h3>Front-End</h3>
+          <ul class="stack-list">
+            <li class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/angular/angular-original.svg" alt="" width="36" height="36" loading="lazy">Angular</li>
+            <li class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/react/react-original.svg" alt="" width="36" height="36" loading="lazy">React</li>
+            <li class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/nextjs/nextjs-original.svg" alt="" class="invert" width="36" height="36" loading="lazy">Next.js</li>
+            <li class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/tailwindcss/tailwindcss-original.svg" alt="" width="36" height="36" loading="lazy">Tailwind CSS</li>
+            <li class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/html5/html5-original.svg" alt="" width="36" height="36" loading="lazy">HTML5</li>
+            <li class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/css3/css3-original.svg" alt="" width="36" height="36" loading="lazy">CSS3</li>
+          </ul>
+        </div>
+        <div class="stack-group">
+          <h3>IA & Données</h3>
+          <ul class="stack-list">
+            <li class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/scikitlearn/scikitlearn-original.svg" alt="" width="36" height="36" loading="lazy">Scikit-learn</li>
+            <li class="stack-item"><span class="logo-mask" style="--logo: url('https://cdn.jsdelivr.net/npm/simple-icons@16.39.0/icons/mlflow.svg'); --logo-color: #0194E2;" aria-hidden="true"></span>MLflow</li>
+            <li class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/postgresql/postgresql-original.svg" alt="" width="36" height="36" loading="lazy">PostgreSQL</li>
+            <li class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/mysql/mysql-original.svg" alt="" width="36" height="36" loading="lazy">MySQL</li>
+            <li class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/mongodb/mongodb-original.svg" alt="" width="36" height="36" loading="lazy">MongoDB</li>
+            <li class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/redis/redis-original.svg" alt="" width="36" height="36" loading="lazy">Redis</li>
+          </ul>
+        </div>
+        <div class="stack-group">
+          <h3>DevOps & Cloud</h3>
+          <ul class="stack-list">
+            <li class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/docker/docker-original.svg" alt="" width="36" height="36" loading="lazy">Docker</li>
+            <li class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/kubernetes/kubernetes-original.svg" alt="" width="36" height="36" loading="lazy">Kubernetes</li>
+            <li class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/jenkins/jenkins-original.svg" alt="" width="36" height="36" loading="lazy">Jenkins</li>
+            <li class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/githubactions/githubactions-original.svg" alt="" width="36" height="36" loading="lazy">GitHub Actions</li>
+            <li class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/terraform/terraform-original.svg" alt="" width="36" height="36" loading="lazy">Terraform</li>
+            <li class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/amazonwebservices/amazonwebservices-original.svg" alt="" class="invert" width="36" height="36" loading="lazy">AWS</li>
+            <li class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/git/git-original.svg" alt="" width="36" height="36" loading="lazy">Git</li>
+            <li class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/github/github-original.svg" alt="" class="invert" width="36" height="36" loading="lazy">GitHub</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Compétences -->
   <section id="competences">
     <div class="container">
       <div class="section-header">
-        <span class="section-tag">02 / Stack Technique</span>
+        <span class="section-tag">03 / Domaines d'expertise</span>
         <h2>Compétences clés</h2>
         <p>Cliquez sur un domaine de compétence pour filtrer les réalisations correspondantes.</p>
       </div>
@@ -670,7 +808,7 @@ footer {
 
       <!-- Projets -->
       <div id="projets" class="section-header" style="margin-top: 64px;">
-        <span class="section-tag">03 / Portfolio</span>
+        <span class="section-tag">04 / Portfolio</span>
         <h2>Réalisations & Projets</h2>
       </div>
 
@@ -737,7 +875,7 @@ footer {
   <section id="parcours">
     <div class="container">
       <div class="section-header">
-        <span class="section-tag">04 / Curriculum Vitae</span>
+        <span class="section-tag">05 / Curriculum Vitae</span>
         <h2>Expériences & Formation</h2>
       </div>
 
@@ -786,7 +924,7 @@ footer {
   <section id="contact" style="border-bottom: none;">
     <div class="container">
       <div class="section-header">
-        <span class="section-tag">05 / Contact</span>
+        <span class="section-tag">06 / Contact</span>
         <h2>Échangeons autour de votre besoin PFE</h2>
         <p>Disponible pour un entretien technique ou RH. N'hésitez pas à me contacter directement par e-mail ou téléphone.</p>
       </div>
